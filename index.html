@@ -4,21 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
   
-  <title>Frontend Mentor | Todo app</title>
+  <link rel="stylesheet" type="text/css" href="dark.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans&display=swap" rel="stylesheet">
+  
+  <title>Todo Application</title>
 
   <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
   <style>
     .attribution { font-size: 11px; text-align: center; }
     .attribution a { color: hsl(228, 45%, 44%); }
+
+    .container{
+      margin: auto;
+      
+      width: 500px;
+      height: 600px;
+      border: 1px solid white;
+    }
+    .title {
+      font-family: 'Josefin Sans', serif;
+      top: 70px;
+      left: 30%;
+      font-size: 30px;
+      font-weight: bold;
+      color: white; 
+      position: absolute;
+    }
   </style>
 </head>
 <body>
+  <div class="image_background">
+    <div class="container">
+      <div class="title">T O D O</div>
+    </div>  
+  </div>
+  
 
-  Todo
+  <!-- Todo
 
-  <!-- Add dynamic number --> items left
+  (num) items left
 
   All
   Active 
@@ -26,11 +52,13 @@
 
   Clear Completed
 
-  Drag and drop to reorder list
+  Drag and drop to reorder list -->
 
   <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-    Coded by <a href="#">Martin Samm</a>.
+    <p>
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+      Coded by <a href="#">Martin Samm</a>.
+    </p>
   </div>
 </body>
 </html>
