@@ -1,6 +1,11 @@
 body { 
   margin:0%;
   background-color: hsl(235, 21%, 11%);
+  background-image: url(images/bg-desktop-dark.jpg);
+  width: 100%;
+  position: relative;
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 p {
   font-family: 'Josefin Sans', serif;
@@ -13,11 +18,4 @@ p {
   /* color: hsl(237, 14%, 26%); */
 
   text-align: center;
-}
-.image_background{
-  background-image: url(images/bg-desktop-dark.jpg);
-  width: 100%;
-  position: relative;
-  background-size: contain;
-  background-repeat: no-repeat;
 }
