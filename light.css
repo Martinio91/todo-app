@@ -1,20 +1,20 @@
 body { 
-    margin:0%;
-    background-color: hsl(0, 0%, 98%);
-    /*Image Background*/
-    background-image: url(images/bg-desktop-light.jpg);
-    width: 100%;
-    position: relative;
-    background-size: contain;
-    background-repeat: no-repeat;
-  }
-  p {
-    font-family: 'Josefin Sans', serif;
-    /* color: hsl(0, 0%, 98%);
-    color: hsl(236, 33%, 92%);
-    color: hsl(233, 11%, 84%); */
-    color: hsl(236, 9%, 61%);
-    /* color: hsl(235, 19%, 35%); */
-    
-    text-align: center;
-  }
+  margin:0%;
+  background-color: hsl(0, 0%, 98%);
+  /*Image Background*/
+  background-image: url(images/bg-desktop-light.jpg);
+  width: 100%;
+  position: relative;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+p {
+  font-family: 'Josefin Sans', serif;
+  /* color: hsl(0, 0%, 98%);
+  color: hsl(236, 33%, 92%);
+  color: hsl(233, 11%, 84%); */
+  color: hsl(236, 9%, 61%);
+  /* color: hsl(235, 19%, 35%); */
+  
+  text-align: center;
+}
