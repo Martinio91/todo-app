@@ -7,13 +7,8 @@ body {
   background-size: contain;
   background-repeat: no-repeat;
 }
-.toggle_body{
-  background-color: hsl(0, 0%, 98%);
-  background-image: url(images/bg-desktop-light.jpg);
-}
 p {
   font-family: 'Josefin Sans', serif;
-  
   /* color: hsl(235, 21%, 11%);
   color: hsl(235, 24%, 19%);
   color: hsl(234, 39%, 85%);
@@ -23,7 +18,4 @@ p {
   /* color: hsl(237, 14%, 26%); */
 
   text-align: center;
-}
-.toggle_p{
-  
 }
