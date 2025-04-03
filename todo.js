@@ -1,8 +1,8 @@
 var sun = "images/icon-sun.svg";
 var moon = "images/icon-moon.svg";
 function changeTheme(){
-    var theme = document.body;
-    var image = document.getElementById("ThemeImage");
-    image.src.includes(sun) ? image.src = moon : image.src = sun;
-    theme.classList.toggle("toggle_body")
+    var body = document.body;
+    var toggleImage = document.getElementById("ThemeImage");
+    toggleImage.src.includes(sun) ? toggleImage.src = moon : toggleImage.src = sun;
+    body.classList.toggle("light-mode");
 }

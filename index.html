@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
 
   
-  <link rel="stylesheet" type="text/css" href="dark.css">
+  <link rel="stylesheet" type="text/css" href="style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans&display=swap" rel="stylesheet">
   <script src="todo.js"></script>
@@ -13,6 +13,10 @@
 
   <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
   <style>
+    :root {
+      --checkbox-width: 50px;
+    }
+
     .attribution { font-size: 11px; text-align: center; }
     .attribution a { color: hsl(228, 45%, 44%); }
 
@@ -46,7 +50,8 @@
       text-align: right;
       /* border: 1px solid grey; */
     }
-    #todo_input{
+    .new_task{
+      display: inline-block;
       font-family: 'Josefin Sans', serif;
       font-size: 15px;
       color: hsl(236, 33%, 92%);
@@ -55,9 +60,34 @@
       border-radius: 5px;
       border: 0px;
       margin-top: 30px;
+      background-color: var(--content-box);
+    }
+    #input{
+      font-family: 'Josefin Sans', serif;
+      color: var(--main-text);
+      font-size: 15px;
+      height: 100%;
       float: left;
-      background-color: hsl(235, 24%, 19%);
-      /* background-image: linear-gradient(to bottom right, hsl(192, 100%, 67%), hsl(280, 87%, 65%)); */
+      width: calc(100% - var(--checkbox-width) - 4px);
+      border:0px;
+      background-color: transparent;
+    }
+    .checkbox_div {
+      float: left;
+      text-align: center;
+      height: 100%; 
+      width: var(--checkbox-width);
+    }
+    label[for="checkbox"]:after {
+      border: 2px solid #fff;
+      border-top: none;
+      border-right: none;
+      content: "";
+      height: 6px;
+      opacity: 0;
+      position: absolute;
+      transform: rotate(-45deg);
+      width: 12px;
     }
   </style>
 </head>
@@ -71,7 +101,13 @@
     </div>
 
 
-    <input id="todo_input" type="text" name="Input To-Do"></div>
+    <div class="new_task">
+      <div class="checkbox_div">
+        <input class="checkbox" type="checkbox" name="main_checkbox">
+        <label for="checkbox"></label>
+      </div>
+      <input id="input" type="text" name="Input To-Do"></div>
+    </div>
   </div>
   
 
@@ -90,7 +126,7 @@
   <div class="attribution">
     <p>
       Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-      Coded by <a href="https://github.com/MartinioS" target="_blank">MartinioS</a>.
+      Coded by <a href="https://github.com/Martinio91" target="_blank">Martinio91</a>.
     </p>
   </div>
 </body>

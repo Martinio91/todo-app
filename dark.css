@@ -6,24 +6,23 @@ body {
   position: relative;
   background-size: contain;
   background-repeat: no-repeat;
+  color: hsl(233, 14%, 35%);
 }
-.toggle_body{
+/* .toggle_body{
   background-color: hsl(0, 0%, 98%);
   background-image: url(images/bg-desktop-light.jpg);
-}
+  color: hsl(236, 9%, 61%);
+} */
 p {
   font-family: 'Josefin Sans', serif;
   
-  /* color: hsl(235, 21%, 11%);
+  color: hsl(235, 21%, 11%);
   color: hsl(235, 24%, 19%);
   color: hsl(234, 39%, 85%);
   color: hsl(236, 33%, 92%);
-  color: hsl(234, 11%, 52%); */
+  color: hsl(234, 11%, 52%);
   color: hsl(233, 14%, 35%);
-  /* color: hsl(237, 14%, 26%); */
+  color: hsl(237, 14%, 26%);
 
   text-align: center;
-}
-.toggle_p{
-  
 }
