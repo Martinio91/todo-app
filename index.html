@@ -54,7 +54,6 @@
       display: inline-block;
       font-family: 'Josefin Sans', serif;
       font-size: 15px;
-      color: hsl(236, 33%, 92%);
       height: 45px;
       width: 100%;
       border-radius: 5px;
@@ -62,12 +61,26 @@
       margin-top: 30px;
       background-color: var(--content-box);
     }
-    #input{
+    .tasks_box{
+      display: inline-block;
+      font-family: 'Josefin Sans', serif;
+      font-size: 15px;
+      height: 40px;
+      width: 100%;
+      border-radius: 5px;
+      border: 0px;
+      margin-top: 15px;
+      background-color: var(--content-box);
+    }
+    .taskbox_text{
       font-family: 'Josefin Sans', serif;
       color: var(--main-text);
       font-size: 15px;
       height: 100%;
-      float: left;
+      margin: auto;
+      align-items: center;
+      display: flex;
+      text-align: left;
       width: calc(100% - var(--checkbox-width) - 4px);
       border:0px;
       background-color: transparent;
@@ -94,7 +107,19 @@
       <div class="checkbox_div">
         <input class="checkbox" type="checkbox" name="main_checkbox">
       </div>
-      <input id="input" type="text" name="Input To-Do"></div>
+      <input class="taskbox_text" type="text" name="Input To-Do" placeholder="Create a new todo...">
+    </div>
+    <div class="tasks_box">
+      <div id="tasks_options">
+        <p id="number_tasks_left">0 items left</p>
+
+        <div class="tasks_option_button">All</div>
+        <div class="tasks_option_button">Active</div>
+        <div class="tasks_option_button">Completed</div>
+
+      <div id="clear_completed">Clear Completed</div>
+      </div>
+    </div>
     </div>
   </div>
   

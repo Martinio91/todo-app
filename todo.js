@@ -6,3 +6,7 @@ function changeTheme(){
     toggleImage.src.includes(sun) ? toggleImage.src = moon : toggleImage.src = sun;
     body.classList.toggle("light-mode");
 }
+function addInputToTodo(){
+    var textInput = document.getElementById("input").innerHTML;
+    
+}

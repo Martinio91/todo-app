@@ -1,15 +1,18 @@
 :root {
     --gradient-colour: linear-gradient(to bottom right, hsl(192, 100%, 67%), hsl(280, 87%, 65%));
+    --highlighted-text: hsl(220, 98%, 61%);
     --main-background: hsl(235, 21%, 11%);
     --image-background: url(images/bg-desktop-dark.jpg);
-    --main-text: hsl(234, 11%, 52%);
+    --footer-text: hsl(234, 11%, 52%);
+    --main-text:hsl(236, 33%, 92%);
     --content-box: hsl(235, 24%, 19%);
     --checkbox-border: hsl(233, 14%, 35%);
 }
 .light-mode {
     --main-background: hsl(236, 33%, 92%);
     --image-background: url(images/bg-desktop-light.jpg);
-    --main-text: hsl(236, 9%, 61%); 
+    --footer-text: hsl(236, 9%, 61%); 
+    --main-text:hsl(235, 19%, 35%);
     --content-box: hsl(0, 0%, 98%);
     --checkbox-border: hsl(233, 11%, 84%);
 }
@@ -25,10 +28,12 @@ body {
   }
 p {
     font-family: 'Josefin Sans', serif;
-    color: var(--main-text);
+    color: var(--footer-text);
     text-align: center;
   }
-
+::placeholder{
+    color: var(--footer-text);
+}
 input[type="checkbox"]{
     cursor: pointer;
     appearance: none;
@@ -53,7 +58,7 @@ input[type="checkbox"]:checked {
     mask: none;
 }
 input[type="checkbox"]:checked::before {
-    content: '\2713';
+    content: url(images/icon-check.svg);
     font-size: 12px;
     text-align: center;
     display: block;
@@ -63,4 +68,36 @@ input[type="checkbox"]:checked::before {
 input[type="checkbox"]:checked:hover {
     background: var(--gradient-colour);
     border: 1px solid var(--gradient-colour);
+}
+.selected {
+    color: var(--highlighted-text);
+}
+#tasks_options {
+    font-size: 10px;
+    width: 100%;
+    height: 100%;
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+    color: var(--footer-text);
+    transform: translateY(40%);
+}
+#number_tasks_left {
+    margin: 0;
+    margin-left: 5%;
+    height: 100%;
+    float: left;
+}
+#clear_completed{
+    height: 100%;
+    float: right;
+    margin: 0;
+    margin-right: 5%;
+}
+.tasks_option_button {
+    margin-left: 4px;
+    margin-right: 4px;
+    display: inline;
+    cursor: pointer;
+    height: 100%;
 }
