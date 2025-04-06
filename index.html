@@ -8,6 +8,7 @@
   <link rel="stylesheet" type="text/css" href="style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans&display=swap" rel="stylesheet">
+  <script src="storage.js"></script>
   <script src="todo.js"></script>
   <title>Todo Application</title>
 
@@ -30,6 +31,7 @@
     }
     .title {
       font-family: 'Josefin Sans', serif;
+      cursor: default;
       top: 70px;
       left: 30%;
       font-size: 30px;
@@ -61,15 +63,26 @@
       margin-top: 30px;
       background-color: var(--content-box);
     }
-    .tasks_box{
+    #tasks_box{
       display: inline-block;
+      font-family: 'Josefin Sans', serif;
+      font-size: 15px;
+      height: 80px;
+      width: 100%;
+      border-radius: 5px;
+      border: 0px;
+      margin-top: 15px;
+      background-color: var(--content-box);
+    }
+    .todo_item{
+      display: block;
       font-family: 'Josefin Sans', serif;
       font-size: 15px;
       height: 40px;
       width: 100%;
       border-radius: 5px;
       border: 0px;
-      margin-top: 15px;
+      margin:0;
       background-color: var(--content-box);
     }
     .taskbox_text{
@@ -93,7 +106,7 @@
     }
   </style>
 </head>
-<body>
+<body onload="setTheme();">
   <div class="container">
     <div class="title">
       T O D O
@@ -107,17 +120,19 @@
       <div class="checkbox_div">
         <input class="checkbox" type="checkbox" name="main_checkbox">
       </div>
-      <input class="taskbox_text" type="text" name="Input To-Do" placeholder="Create a new todo...">
+      <input id="main_input" class="taskbox_text" type="text" name="Input To-Do" placeholder="Create a new todo...">
     </div>
-    <div class="tasks_box">
-      <div id="tasks_options">
+    <div id="tasks_box">
+      <div class="todo_item"></div>
+      <hr>
+      <div id="todo_options">
         <p id="number_tasks_left">0 items left</p>
 
-        <div class="tasks_option_button">All</div>
-        <div class="tasks_option_button">Active</div>
-        <div class="tasks_option_button">Completed</div>
+        <div class="tasks_option_button selected" onclick="filterTask('All');">All</div>
+        <div class="tasks_option_button" onclick="filterTask('Active');">Active</div>
+        <div class="tasks_option_button" onclick="filterTask('Completed');">Completed</div>
 
-      <div id="clear_completed">Clear Completed</div>
+      <div id="clear_completed" onclick="clearCompleted();">Clear Completed</div>
       </div>
     </div>
     </div>

@@ -4,17 +4,19 @@
     --main-background: hsl(235, 21%, 11%);
     --image-background: url(images/bg-desktop-dark.jpg);
     --footer-text: hsl(234, 11%, 52%);
-    --main-text:hsl(236, 33%, 92%);
+    --main-text: hsl(236, 33%, 92%);
     --content-box: hsl(235, 24%, 19%);
     --checkbox-border: hsl(233, 14%, 35%);
+    --hr-colour: hsl(237, 14%, 26%);
 }
 .light-mode {
     --main-background: hsl(236, 33%, 92%);
     --image-background: url(images/bg-desktop-light.jpg);
     --footer-text: hsl(236, 9%, 61%); 
-    --main-text:hsl(235, 19%, 35%);
+    --main-text: hsl(235, 19%, 35%);
     --content-box: hsl(0, 0%, 98%);
     --checkbox-border: hsl(233, 11%, 84%);
+    --hr-colour: hsl(233, 11%, 84%);
 }
 body { 
     margin:0%;
@@ -33,6 +35,12 @@ p {
   }
 ::placeholder{
     color: var(--footer-text);
+}
+hr{
+    margin: 0;
+    border: none;
+    height: 1px;
+    background-color: var(--hr-colour);
 }
 input[type="checkbox"]{
     cursor: pointer;
@@ -72,32 +80,34 @@ input[type="checkbox"]:checked:hover {
 .selected {
     color: var(--highlighted-text);
 }
-#tasks_options {
+#todo_options {
     font-size: 10px;
+    cursor: default;
     width: 100%;
-    height: 100%;
-    display: inline-block;
-    vertical-align: middle;
+    height: 40px;
     text-align: center;
     color: var(--footer-text);
-    transform: translateY(40%);
 }
 #number_tasks_left {
     margin: 0;
     margin-left: 5%;
     height: 100%;
     float: left;
+    align-content: center;
 }
 #clear_completed{
     height: 100%;
     float: right;
+    cursor: pointer;
     margin: 0;
     margin-right: 5%;
+    align-content: center;
 }
 .tasks_option_button {
     margin-left: 4px;
     margin-right: 4px;
-    display: inline;
+    display: inline-block;
+    align-content: center;
     cursor: pointer;
     height: 100%;
 }
