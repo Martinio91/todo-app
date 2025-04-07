@@ -33,6 +33,12 @@ p {
     color: var(--footer-text);
     text-align: center;
   }
+.completed{
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--hr-colour);
+    color: var(--checkbox-border) !important;
+}
 ::placeholder{
     color: var(--footer-text);
 }
@@ -46,7 +52,6 @@ input[type="checkbox"]{
     cursor: pointer;
     appearance: none;
     border-radius: 50%;
-    margin-top: 12.5px;
     border: 1px solid var(--checkbox-border);
     background-color: transparent;
     height: 20px;

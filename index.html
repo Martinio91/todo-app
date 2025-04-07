@@ -67,7 +67,6 @@
       display: inline-block;
       font-family: 'Josefin Sans', serif;
       font-size: 15px;
-      height: 80px;
       width: 100%;
       border-radius: 5px;
       border: 0px;
@@ -100,13 +99,14 @@
     }
     .checkbox_div {
       float: left;
+      align-content: center;
       text-align: center;
       height: 100%; 
       width: var(--checkbox-width);
     }
   </style>
 </head>
-<body onload="setTheme();">
+<body onload="setTheme(); getTasks();">
   <div class="container">
     <div class="title">
       T O D O
@@ -123,8 +123,13 @@
       <input id="main_input" class="taskbox_text" type="text" name="Input To-Do" placeholder="Create a new todo...">
     </div>
     <div id="tasks_box">
-      <div class="todo_item"></div>
-      <hr>
+      <!-- <div class="todo_item">
+        <div class="checkbox_div">
+          <input class="checkbox" type="checkbox" name="main_checkbox">
+        </div>
+        <p class="taskbox_text">Example text</p>
+      </div>
+      <hr> -->
       <div id="todo_options">
         <p id="number_tasks_left">0 items left</p>
 

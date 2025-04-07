@@ -1,3 +1,4 @@
+//structure of data = {websiteName, {theme, [[toDoTitle, isCompleted],[toDoTitle, isCompleted]]}}
 function addData(website, data) {
     let options = {
         "data":data
@@ -5,6 +6,11 @@ function addData(website, data) {
     let str = JSON.stringify(options);
     localStorage.setItem(website, str);
 }
+function getAllTodoItems(website){
+    var items = getLocalItems(website);
+    return items[1];
+}
+
 function toggleLightOrDarkMode(website){
     var items = getLocalItems(website);
     var theme = items[0] == "dark" ? "light" : "dark";

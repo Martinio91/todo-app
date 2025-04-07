@@ -5,7 +5,7 @@ var remaining_todo = 0;
 
 console.log(localStorage.length);
 if(localStorage.length == 0){
-    var data = ["dark", []];
+    var data = ["dark", [["Example todo", true],["Example todo dupli", false]]];
     localStorage.setItem(localStorageName, JSON.stringify(data));
     console.log("New data added");
 }
@@ -24,11 +24,52 @@ function changeTheme(){
     toggleLightOrDarkMode(localStorageName);
 }
 function addInputToTodo(){
-    var textInput = document.getElementById("main_input").innerHTML;
+    
     
 }
 function getTasks(){
+    var items = getAllTodoItems(localStorageName);
+    var todoBox = document.getElementById("tasks_box");
+    for(let i = 0; i < items.length; i++){
+        var div = document.createElement("div");
+        div.setAttribute("class", "todo_item");
+        var checkboxDiv = document.createElement("div");
+        checkboxDiv.setAttribute("class", "checkbox_div")
+        var checkbox = document.createElement("input");
+        checkbox.setAttribute("type","checkbox");
+        checkbox.setAttribute("class","checkbox");
+        checkbox.setAttribute("onclick","tickCheckbox(this);")
+        var title = document.createElement("p");
+        title.setAttribute("class","taskbox_text")
+        checkboxDiv.appendChild(checkbox);
+        div.appendChild(checkboxDiv);
+        div.appendChild(title);
+        var hr = document.createElement("hr");
+        todoBox.insertBefore(hr, todoBox.firstChild);
+        todoBox.insertBefore(div, todoBox.firstChild);
+        
+        title.innerHTML = items[i][0];
+        if(items[i][1] == true){
+            checkbox.checked = true;
+            tickCheckbox(checkbox);
+        }
+    }
+}
 
+function tickCheckbox(element){
+    var checkboxDiv = element.parentElement;
+    var toDoText = checkboxDiv.nextElementSibling;
+    if(element.checked == true){
+        toDoText.classList.add("completed");
+    } else {
+        toDoText.classList.remove("completed");
+    }
+}
+
+function checkToDoItemsLeft(){
+    var items = getAllTodoItems(localStorageName);
+    var filtered = items.filter(e => e[1] == false);
+    return filtered.length;
 }
 
 function optionAll(){
@@ -57,6 +98,10 @@ function filterTask(option){
 
 }
 function clearCompleted(){
-    localStorage.clear(localStorageName);
-    console.log("All data should be cleared - " + localStorage.length);
+    if(confirm("Are you sure you want to clear completed todo?")){
+        localStorage.clear(localStorageName);
+        console.log("All data should be cleared - " + localStorage.length);
+    } else {
+        console.log("No selected");
+    }
 }
