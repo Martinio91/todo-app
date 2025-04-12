@@ -1,7 +1,6 @@
 const localStorageName = "todo_martinio91";
 const sun = "images/icon-sun.svg";
 const moon = "images/icon-moon.svg";
-var remaining_todo = 0;
 
 console.log(localStorage.length);
 if(localStorage.length == 0){
@@ -24,46 +23,62 @@ function changeTheme(){
     toggleLightOrDarkMode(localStorageName);
 }
 function addInputToTodo(){
-    
-    
+    var textInput = document.getElementById("main_input").innerHTML;
+    if(textInput == "" | textInput == undefined){
+        return;
+    }
+    var todoBox = document.getElementById("tasks_box");
+    var div = createTodoDiv(textInput, false);
+    var hr = document.createElement("hr");
+    todoBox.insertBefore(hr, todoBox.firstChild);
+    todoBox.insertBefore(div, todoBox.firstChild);
 }
+
+function createTodoDiv(text, isChecked){
+    var div = document.createElement("div");
+    div.setAttribute("class", "todo_item");
+    var checkboxDiv = document.createElement("div");
+    checkboxDiv.setAttribute("class", "checkbox_div")
+    var checkbox = document.createElement("input");
+    checkbox.setAttribute("type","checkbox");
+    checkbox.setAttribute("class","checkbox");
+    checkbox.setAttribute("onclick","tickCheckbox(this);")
+    var title = document.createElement("p");
+    title.setAttribute("class","taskbox_text")
+    checkboxDiv.appendChild(checkbox);
+    div.appendChild(checkboxDiv);
+    div.appendChild(title);
+    title.innerHTML = text;
+    if(isChecked){
+        checkbox.checked = true;
+        tickCheckbox(checkbox);
+    }
+    return div;
+}
+
 function getTasks(){
     var items = getAllTodoItems(localStorageName);
     var todoBox = document.getElementById("tasks_box");
     for(let i = 0; i < items.length; i++){
-        var div = document.createElement("div");
-        div.setAttribute("class", "todo_item");
-        var checkboxDiv = document.createElement("div");
-        checkboxDiv.setAttribute("class", "checkbox_div")
-        var checkbox = document.createElement("input");
-        checkbox.setAttribute("type","checkbox");
-        checkbox.setAttribute("class","checkbox");
-        checkbox.setAttribute("onclick","tickCheckbox(this);")
-        var title = document.createElement("p");
-        title.setAttribute("class","taskbox_text")
-        checkboxDiv.appendChild(checkbox);
-        div.appendChild(checkboxDiv);
-        div.appendChild(title);
+        var div = createTodoDiv(items[i][0], items[i][1] == true);
+        console.log(div);
         var hr = document.createElement("hr");
         todoBox.insertBefore(hr, todoBox.firstChild);
         todoBox.insertBefore(div, todoBox.firstChild);
-        
-        title.innerHTML = items[i][0];
-        if(items[i][1] == true){
-            checkbox.checked = true;
-            tickCheckbox(checkbox);
-        }
     }
 }
 
 function tickCheckbox(element){
     var checkboxDiv = element.parentElement;
     var toDoText = checkboxDiv.nextElementSibling;
-    if(element.checked == true){
+    var isChecked = element.checked;
+    if(isChecked == true){
         toDoText.classList.add("completed");
     } else {
         toDoText.classList.remove("completed");
     }
+    setCheckbox(localStorageName, toDoText.innerHTML, isChecked);
+    getToDoRemaining();
 }
 
 function checkToDoItemsLeft(){
@@ -72,14 +87,40 @@ function checkToDoItemsLeft(){
     return filtered.length;
 }
 
+function getToDoRemaining(){
+    var element = document.getElementById("number_tasks_left");
+    var count = checkToDoItemsLeft();
+    element.innerHTML = count + (count == 1 ? " item " : " items ") + "left";
+}
+
 function optionAll(){
-   var element = document.getElementById("number_tasks_left");
-   for(var i = 0; i < localStorage.length; i++){
-    console.log(localStorage.key(i) + "");
-   }
-   var count = localStorage.length;
-   console.log(count);
-   element.innerHTML = count + " items left";
+    var elements = document.getElementsByClassName("todo_item");
+    for(var e of elements){
+        e.style.display = "block";
+    }
+}
+
+function optionCompleted(){
+    var elements = document.getElementsByClassName("todo_item");
+    for(var e of elements){
+        if(e.lastElementChild.classList.contains("completed")){
+            e.style.display = "block";
+        } else {
+            e.style.display = "none";
+        }
+    }
+}
+
+function optionActive(){
+    var elements = document.getElementsByClassName("todo_item");
+    console.log(elements.length);
+    for(var e of elements){
+        if(e.lastElementChild.classList.contains("completed")){
+            e.style.display = "none";
+        } else {
+            e.style.display = "block";
+        }
+    }
 }
 
 function filterTask(option){

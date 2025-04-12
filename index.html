@@ -106,7 +106,7 @@
     }
   </style>
 </head>
-<body onload="setTheme(); getTasks();">
+<body onload="setTheme(); getTasks(); getToDoRemaining(); optionAll();">
   <div class="container">
     <div class="title">
       T O D O
@@ -133,9 +133,9 @@
       <div id="todo_options">
         <p id="number_tasks_left">0 items left</p>
 
-        <div class="tasks_option_button selected" onclick="filterTask('All');">All</div>
-        <div class="tasks_option_button" onclick="filterTask('Active');">Active</div>
-        <div class="tasks_option_button" onclick="filterTask('Completed');">Completed</div>
+        <div class="tasks_option_button selected" onclick="filterTask('All'); optionAll();">All</div>
+        <div class="tasks_option_button" onclick="filterTask('Active'); optionActive();">Active</div>
+        <div class="tasks_option_button" onclick="filterTask('Completed'); optionCompleted();">Completed</div>
 
       <div id="clear_completed" onclick="clearCompleted();">Clear Completed</div>
       </div>

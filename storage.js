@@ -14,10 +14,21 @@ function getAllTodoItems(website){
 function toggleLightOrDarkMode(website){
     var items = getLocalItems(website);
     var theme = items[0] == "dark" ? "light" : "dark";
-    console.log(items[0]);
     items[0] = theme;
-    console.log(items[0]);
     setLocalItems(website, items);
+}
+
+function setCheckbox(website, title, boolean){
+    var items = getLocalItems(website);
+    var obj = items[1];
+    for(var o of obj) {
+        console.log("loop");
+        if(o[0] == title) {
+            o[1] = boolean;
+            setLocalItems(website,items);
+            return;
+        }
+    }
 }
 
 function addToDoItem(website, title) {
