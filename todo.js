@@ -45,9 +45,11 @@ function createTodoDiv(text, isChecked){
     checkbox.setAttribute("onclick","tickCheckbox(this);")
     var title = document.createElement("p");
     title.setAttribute("class","taskbox_text")
+    var hr = document.createElement("hr");
     checkboxDiv.appendChild(checkbox);
     div.appendChild(checkboxDiv);
     div.appendChild(title);
+    div.appendChild(hr);
     title.innerHTML = text;
     if(isChecked){
         checkbox.checked = true;
@@ -62,8 +64,6 @@ function getTasks(){
     for(let i = 0; i < items.length; i++){
         var div = createTodoDiv(items[i][0], items[i][1] == true);
         console.log(div);
-        var hr = document.createElement("hr");
-        todoBox.insertBefore(hr, todoBox.firstChild);
         todoBox.insertBefore(div, todoBox.firstChild);
     }
 }
@@ -94,6 +94,7 @@ function getToDoRemaining(){
 }
 
 function optionAll(){
+    filterTask("All");
     var elements = document.getElementsByClassName("todo_item");
     for(var e of elements){
         e.style.display = "block";
@@ -101,9 +102,10 @@ function optionAll(){
 }
 
 function optionCompleted(){
+    filterTask("Completed");
     var elements = document.getElementsByClassName("todo_item");
     for(var e of elements){
-        if(e.lastElementChild.classList.contains("completed")){
+        if(checkIfElementIsComplete(e)){
             e.style.display = "block";
         } else {
             e.style.display = "none";
@@ -112,10 +114,11 @@ function optionCompleted(){
 }
 
 function optionActive(){
+    filterTask("Active");
     var elements = document.getElementsByClassName("todo_item");
     console.log(elements.length);
     for(var e of elements){
-        if(e.lastElementChild.classList.contains("completed")){
+        if(checkIfElementIsComplete(e)){
             e.style.display = "none";
         } else {
             e.style.display = "block";
@@ -138,11 +141,40 @@ function filterTask(option){
     }
 
 }
-function clearCompleted(){
+function clearLocalStorage(){
     if(confirm("Are you sure you want to clear completed todo?")){
         localStorage.clear(localStorageName);
         console.log("All data should be cleared - " + localStorage.length);
     } else {
         console.log("No selected");
     }
+}
+function clearCompleted(){
+    if(confirm("Are you sure you want to clear completed todo?")){
+        var elements = document.getElementsByClassName("todo_item");
+        console.log(elements.length);
+        for(var e of elements){
+            if(checkIfElementIsComplete(e)){
+                e.remove();
+            }
+        }
+        var data = getLocalItems(localStorageName);
+        data[1] = data[1].filter(e => e[1] == false);
+        setLocalItems(localStorageName, data);
+    } else {
+        console.log("No selected");
+    }
+}
+function checkIfElementIsComplete(element, index = 0){
+    return getTextTypeOfElement(element, index).classList.contains("completed");
+}
+function getTextTypeOfElement(element, index = 0){
+    return element.getElementsByTagName("p")[index];
+}
+
+function removeToDoItem(element){
+    var toDoDiv = element.parentElement;
+    var text = getTextTypeOfElement(toDoDiv).innerHTML;
+    toDoDiv.remove();
+    removeToDoItem(localStorageName, text);
 }

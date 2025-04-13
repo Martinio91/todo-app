@@ -82,7 +82,6 @@
       border-radius: 5px;
       border: 0px;
       margin:0;
-      background-color: var(--content-box);
     }
     .taskbox_text{
       font-family: 'Josefin Sans', serif;
@@ -131,11 +130,11 @@
       </div>
       <hr> -->
       <div id="todo_options">
-        <p id="number_tasks_left">0 items left</p>
+        <p id="number_tasks_left" onclick="clearLocalStorage();">0 items left</p>
 
-        <div class="tasks_option_button selected" onclick="filterTask('All'); optionAll();">All</div>
-        <div class="tasks_option_button" onclick="filterTask('Active'); optionActive();">Active</div>
-        <div class="tasks_option_button" onclick="filterTask('Completed'); optionCompleted();">Completed</div>
+        <div class="tasks_option_button selected" onclick="optionAll();">All</div>
+        <div class="tasks_option_button" onclick="optionActive();">Active</div>
+        <div class="tasks_option_button" onclick="optionCompleted();">Completed</div>
 
       <div id="clear_completed" onclick="clearCompleted();">Clear Completed</div>
       </div>

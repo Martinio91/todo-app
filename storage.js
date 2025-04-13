@@ -22,7 +22,6 @@ function setCheckbox(website, title, boolean){
     var items = getLocalItems(website);
     var obj = items[1];
     for(var o of obj) {
-        console.log("loop");
         if(o[0] == title) {
             o[1] = boolean;
             setLocalItems(website,items);
@@ -35,6 +34,15 @@ function addToDoItem(website, title) {
     var items = getLocalItems(website);
     var obj = new Array(items);
     obj[1].push([title,false]);
+    setLocalItems(website, obj)
+}
+function removeToDoItem(website, title) {
+    var items = getLocalItems(website);
+    var obj = new Array(items);
+    var index = obj.indexOf(e => e[0] == title);
+    if(index !== -1){
+        obj.splice(index, 1);
+    }
     setLocalItems(website, obj)
 }
 
