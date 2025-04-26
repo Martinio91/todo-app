@@ -38,17 +38,24 @@ function createTodoDiv(text, isChecked){
     var div = document.createElement("div");
     div.setAttribute("class", "todo_item");
     var checkboxDiv = document.createElement("div");
-    checkboxDiv.setAttribute("class", "checkbox_div")
+    checkboxDiv.setAttribute("class", "checkbox_div");
     var checkbox = document.createElement("input");
     checkbox.setAttribute("type","checkbox");
     checkbox.setAttribute("class","checkbox");
     checkbox.setAttribute("onclick","tickCheckbox(this);")
     var title = document.createElement("p");
-    title.setAttribute("class","taskbox_text")
+    title.setAttribute("class","taskbox_text");
+    var deleteDiv = document.createElement("div");
+    deleteDiv.setAttribute("class","delete_div");
+    var deleteButton = document.createElement("div");
+    deleteButton.setAttribute("class","delete_button");
+    deleteButton.setAttribute("onclick","removeToDoItem(this);");
     var hr = document.createElement("hr");
     checkboxDiv.appendChild(checkbox);
+    deleteDiv.appendChild(deleteButton);
     div.appendChild(checkboxDiv);
     div.appendChild(title);
+    div.appendChild(deleteDiv);
     div.appendChild(hr);
     title.innerHTML = text;
     if(isChecked){
@@ -60,6 +67,9 @@ function createTodoDiv(text, isChecked){
 
 function getTasks(){
     var items = getAllTodoItems(localStorageName);
+    if(items == undefined){
+        return;
+    }
     var todoBox = document.getElementById("tasks_box");
     for(let i = 0; i < items.length; i++){
         var div = createTodoDiv(items[i][0], items[i][1] == true);
@@ -83,6 +93,9 @@ function tickCheckbox(element){
 
 function checkToDoItemsLeft(){
     var items = getAllTodoItems(localStorageName);
+    if(items == undefined){
+        return 0;
+    }
     var filtered = items.filter(e => e[1] == false);
     return filtered.length;
 }
@@ -152,15 +165,11 @@ function clearLocalStorage(){
 function clearCompleted(){
     if(confirm("Are you sure you want to clear completed todo?")){
         var elements = document.getElementsByClassName("todo_item");
-        console.log(elements.length);
-        for(var e of elements){
-            if(checkIfElementIsComplete(e)){
-                e.remove();
-            }
+        var elementsToRemove = Array.from(elements).filter(e => checkIfElementIsComplete(e));
+        for(var e of elementsToRemove){
+            console.log(e);
+            removeToDoItem(e);
         }
-        var data = getLocalItems(localStorageName);
-        data[1] = data[1].filter(e => e[1] == false);
-        setLocalItems(localStorageName, data);
     } else {
         console.log("No selected");
     }
@@ -173,8 +182,14 @@ function getTextTypeOfElement(element, index = 0){
 }
 
 function removeToDoItem(element){
-    var toDoDiv = element.parentElement;
-    var text = getTextTypeOfElement(toDoDiv).innerHTML;
-    toDoDiv.remove();
-    removeToDoItem(localStorageName, text);
+    // console.log(element);
+    if(element.classList.contains("delete_button")){
+        while(!element.classList.contains("todo_item")){
+            element = element.parentElement;
+        }
+    }
+    var text = getTextTypeOfElement(element).innerHTML;
+    element.remove();
+    removeToDoItemStorage(localStorageName, text);
+    getToDoRemaining();
 }

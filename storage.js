@@ -30,20 +30,20 @@ function setCheckbox(website, title, boolean){
     }
 }
 
-function addToDoItem(website, title) {
+function addToDoItemStorage(website, title) {
     var items = getLocalItems(website);
-    var obj = new Array(items);
-    obj[1].push([title,false]);
-    setLocalItems(website, obj)
+    items[1].push([title,false]);
+    setLocalItems(website, obj);
 }
-function removeToDoItem(website, title) {
+function removeToDoItemStorage(website, title) {
     var items = getLocalItems(website);
-    var obj = new Array(items);
-    var index = obj.indexOf(e => e[0] == title);
-    if(index !== -1){
-        obj.splice(index, 1);
+    var todo = items[1].find(e => e[0] == title)
+    var index = items[1].indexOf(todo);
+    if(index == -1){
+        return;
     }
-    setLocalItems(website, obj)
+    items[1].splice(index, 1);
+    setLocalItems(website, items);
 }
 
 function getLocalItems(website){
@@ -59,7 +59,5 @@ function setLocalItems(website, obj){
 function setItemAsCompleteOrIncomplete(title){
     var items = localStorage.getItem(title);
     let obj = JSON.parse(items);
-    console.log(obj.IsComplete);
     obj.IsComplete = !obj.IsComplete;
-    console.log(obj.IsComplete);
 }
