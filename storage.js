@@ -30,10 +30,10 @@ function setCheckbox(website, title, boolean){
     }
 }
 
-function addToDoItemStorage(website, title) {
+function addToDoItemStorage(website, title, checked) {
     var items = getLocalItems(website);
-    items[1].push([title,false]);
-    setLocalItems(website, obj);
+    items[1].push([title,checked]);
+    setLocalItems(website, items);
 }
 function removeToDoItemStorage(website, title) {
     var items = getLocalItems(website);

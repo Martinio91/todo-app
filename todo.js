@@ -3,8 +3,10 @@ const sun = "images/icon-sun.svg";
 const moon = "images/icon-moon.svg";
 
 console.log(localStorage.length);
+
+
 if(localStorage.length == 0){
-    var data = ["dark", [["Example todo", true],["Example todo dupli", false]]];
+    var data = ["dark", [/*["Example todo", true],["Example todo dupli", false]*/]];
     localStorage.setItem(localStorageName, JSON.stringify(data));
     console.log("New data added");
 }
@@ -23,15 +25,18 @@ function changeTheme(){
     toggleLightOrDarkMode(localStorageName);
 }
 function addInputToTodo(){
-    var textInput = document.getElementById("main_input").innerHTML;
+    var textInput = document.getElementById("main_input").value;
     if(textInput == "" | textInput == undefined){
         return;
     }
+    var isChecked = document.getElementById("main_checkbox").checked;
+    console.log(isChecked);
     var todoBox = document.getElementById("tasks_box");
-    var div = createTodoDiv(textInput, false);
-    var hr = document.createElement("hr");
-    todoBox.insertBefore(hr, todoBox.firstChild);
+    var div = createTodoDiv(textInput, isChecked);
+    console.log(div);
     todoBox.insertBefore(div, todoBox.firstChild);
+    addToDoItemStorage(localStorageName, textInput, isChecked);
+    getToDoRemaining();
 }
 
 function createTodoDiv(text, isChecked){
@@ -73,7 +78,6 @@ function getTasks(){
     var todoBox = document.getElementById("tasks_box");
     for(let i = 0; i < items.length; i++){
         var div = createTodoDiv(items[i][0], items[i][1] == true);
-        console.log(div);
         todoBox.insertBefore(div, todoBox.firstChild);
     }
 }
@@ -167,7 +171,6 @@ function clearCompleted(){
         var elements = document.getElementsByClassName("todo_item");
         var elementsToRemove = Array.from(elements).filter(e => checkIfElementIsComplete(e));
         for(var e of elementsToRemove){
-            console.log(e);
             removeToDoItem(e);
         }
     } else {
@@ -182,7 +185,6 @@ function getTextTypeOfElement(element, index = 0){
 }
 
 function removeToDoItem(element){
-    // console.log(element);
     if(element.classList.contains("delete_button")){
         while(!element.classList.contains("todo_item")){
             element = element.parentElement;

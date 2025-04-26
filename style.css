@@ -48,6 +48,9 @@ hr{
     height: 1px;
     background-color: var(--hr-colour);
 }
+#main_input {
+    width: calc(100% - var(--checkbox-width) - 4px)
+}
 input[type="checkbox"]{
     cursor: pointer;
     appearance: none;

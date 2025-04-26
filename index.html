@@ -6,10 +6,8 @@
 
   
   <link rel="stylesheet" type="text/css" href="style.css">
-  <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="./images/favicon/favicon-16x16.png">
-  <link rel="manifest" href= "/images/favicon/site.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+  <link rel="icon" href="./images/favicon/favicon-32x32.png" type="image/png">
   <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans&display=swap" rel="stylesheet">
   <script src="storage.js"></script>
   <script src="todo.js"></script>
@@ -30,7 +28,6 @@
       width: 37%;
       min-width: 372px;
       height: 600px;
-      /* border: 1px solid grey; */
     }
     .title {
       font-family: 'Josefin Sans', serif;
@@ -43,7 +40,6 @@
       height: 24px;
       width: 80%;
       float:left;
-      /* border: 1px solid grey; */
     }
     .style_toggle{
       cursor: pointer;
@@ -53,7 +49,6 @@
       width: 19px;
       float:right;
       text-align: right;
-      /* border: 1px solid grey; */
     }
     .new_task{
       display: inline-block;
@@ -80,11 +75,7 @@
       display: block;
       font-family: 'Josefin Sans', serif;
       font-size: 15px;
-      height: 40px;
-      width: 100%;
-      border-radius: 5px;
-      border: 0px;
-      margin:0;
+      height: 45px;
     }
     .todo_item:hover .delete_div {
       display: block;
@@ -108,10 +99,9 @@
       font-size: 15px;
       height: 100%;
       margin: auto;
-      align-content: center;
-      display: inline-block;
+      align-items: center;
+      display: inline-flex;
       text-align: left;
-      /* width: calc(100% - (var(--checkbox-width) * 2) - 4px); */
       border:0px;
       background-color: transparent;
     }
@@ -136,9 +126,17 @@
 
     <div class="new_task">
       <div class="checkbox_div">
-        <input class="checkbox" type="checkbox" name="main_checkbox">
+        <input class="checkbox" type="checkbox" id="main_checkbox">
       </div>
-      <input id="main_input" style="display: block; margin: revert" class="taskbox_text" type="text" name="Input To-Do" placeholder="Create a new todo...">
+      <input id="main_input" class="taskbox_text" type="text" name="Input To-Do" placeholder="Create a new todo...">
+      <script>
+        var input = document.getElementById("main_input");
+        input.addEventListener("keypress", function(event){
+          if(event.key === "Enter") {
+            addInputToTodo();
+          }
+        });
+      </script>
     </div>
     <div id="tasks_box">
       <!-- <div class="todo_item">
@@ -152,7 +150,7 @@
         <hr>
       </div> -->
       <div id="todo_options">
-        <p id="number_tasks_left" onclick="clearLocalStorage();">0 items left</p>
+        <p id="number_tasks_left">0 items left</p>
 
         <div class="tasks_option_button selected" onclick="optionAll();">All</div>
         <div class="tasks_option_button" onclick="optionActive();">Active</div>
