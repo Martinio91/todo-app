@@ -10,18 +10,18 @@ if(localStorage.length == 0){
     localStorage.setItem(localStorageName, JSON.stringify(data));
     console.log("New data added");
 }
+function setLightOrDarkMode(){
+    var toggleImage = document.getElementById("ThemeImage");
+    toggleImage.src.includes(sun) ? toggleImage.src = moon : toggleImage.src = sun;
+    document.body.classList.toggle("light-mode");
+}
 function setTheme(){
     if(getLocalItems(localStorageName)[0] == "light"){
-        var toggleImage = document.getElementById("ThemeImage");
-        toggleImage.src.includes(sun) ? toggleImage.src = moon : toggleImage.src = sun;
-        document.body.classList.toggle("light-mode");
+        setLightOrDarkMode();
     }
 }
 function changeTheme(){
-    var body = document.body;
-    var toggleImage = document.getElementById("ThemeImage");
-    toggleImage.src.includes(sun) ? toggleImage.src = moon : toggleImage.src = sun;
-    body.classList.toggle("light-mode");
+    setLightOrDarkMode();
     toggleLightOrDarkMode(localStorageName);
 }
 function addInputToTodo(){
@@ -36,6 +36,7 @@ function addInputToTodo(){
     console.log(div);
     todoBox.insertBefore(div, todoBox.firstChild);
     addToDoItemStorage(localStorageName, textInput, isChecked);
+    document.getElementById("main_input").value = "";
     getToDoRemaining();
 }
 
